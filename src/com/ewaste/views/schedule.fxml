@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ewaste.controller.ScheduleController">
+
+    <top>
+        <VBox style="-fx-background-color: #2E8B57;" spacing="10">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="15">
+                <Button text="← Back to Dashboard" onAction="#handleBack"
+                        style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white;"/>
+                <Text text="📅 Schedule E-Waste Pickup"
+                      style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: white;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;" alignment="TOP_CENTER" prefWidth="600">
+
+            <!-- Simple Schedule Form -->
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 10;" alignment="CENTER_LEFT">
+                <Text text="Schedule a Pickup" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <Label text="Full Name:"/>
+                <TextField fx:id="nameField" promptText="Enter your name" style="-fx-pref-width: 300;"/>
+
+                <Label text="Address:"/>
+                <TextArea fx:id="addressField" promptText="Enter pickup address"
+                          prefRowCount="2" style="-fx-pref-width: 300;"/>
+
+                <Label text="Waste Type:"/>
+                <ComboBox fx:id="wasteTypeComboBox" promptText="Select waste type" style="-fx-pref-width: 300;"/>
+
+                <Label text="Pickup Date:"/>
+                <DatePicker fx:id="datePicker" style="-fx-pref-width: 300;"/>
+            </VBox>
+
+            <!-- Action Buttons -->
+            <HBox spacing="20" alignment="CENTER">
+                <Button text="Cancel" onAction="#handleBack"
+                        style="-fx-background-color: #DC143C; -fx-text-fill: white; -fx-pref-width: 120;"/>
+                <Button text="Schedule Pickup" onAction="#handleSchedule"
+                        style="-fx-background-color: #2E8B57; -fx-text-fill: white; -fx-pref-width: 200;"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

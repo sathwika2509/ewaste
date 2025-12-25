@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ewaste.controller.LoginController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="20" style="-fx-background-color: #f5f5f5; -fx-padding: 50;">
+            <Text text="♻️" style="-fx-font-size: 48;"/>
+            <Text text="E-Waste Management" style="-fx-fill: #2E8B57; -fx-font-size: 28; -fx-font-weight: bold;"/>
+
+            <VBox alignment="CENTER" spacing="15" style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 10;">
+                <Text text="Welcome Back" style="-fx-font-size: 20; -fx-font-weight: bold;"/>
+
+                <TextField fx:id="usernameField" promptText="Username" style="-fx-pref-width: 250;"/>
+                <PasswordField fx:id="passwordField" promptText="Password" style="-fx-pref-width: 250;"/>
+
+                <Button text="Login" fx:id="loginButton" style="-fx-pref-width: 250; -fx-background-color: #2E8B57; -fx-text-fill: white;"
+                        onAction="#handleLogin"/>
+
+                <Label text="Use: admin / admin" style="-fx-text-fill: #666; -fx-font-size: 12;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

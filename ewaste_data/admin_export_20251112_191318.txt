@@ -1,0 +1,7 @@
+E-Waste Management System - Data Export
+User: admin
+Export Date: 2025-11-12T19:13:18.221427500
+Points: 60
+
+=== PICKUP HISTORY ===
+📅 PENDING - 2025-10-24 - PC

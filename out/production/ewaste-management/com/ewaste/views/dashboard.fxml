@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ewaste.controller.DashboardController"
+            prefWidth="900" prefHeight="700"
+            style="-fx-background-color: #f8f9fa;">
+
+    <!-- ===== HEADER ===== -->
+    <top>
+        <VBox style="-fx-background-color: linear-gradient(to right, #2E8B57, #3CB371);"
+              spacing="10">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <!-- Logo -->
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Text text="♻️" style="-fx-font-size: 32;"/>
+                    <VBox spacing="2">
+                        <Text text="E-Waste Management System"
+                              style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: white;"/>
+                        <Text fx:id="welcomeLabel" text="Welcome, User!"
+                              style="-fx-font-size: 14; -fx-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Logout Button -->
+                <Button text="🚪 Logout"
+                        onAction="#handleLogout"
+                        style="-fx-background-color: rgba(255,255,255,0.2); -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 6;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background: transparent; -fx-border-color: transparent;">
+            <VBox spacing="25" style="-fx-padding: 30;" alignment="TOP_CENTER">
+
+                <!-- ===== QUICK STATS CARDS ===== -->
+                <Text text="Dashboard Overview"
+                      style="-fx-font-size: 24; -fx-font-weight: bold; -fx-fill: #2E8B57;"/>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <!-- Total Pickups Card -->
+                    <VBox alignment="CENTER" spacing="8"
+                          style="-fx-padding: 20; -fx-background-color: linear-gradient(135deg, #4682B4, #5F9EA0); -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="180" prefHeight="120"
+                          onMouseClicked="#handleViewHistory">
+                        <Text text="📊" style="-fx-font-size: 24;"/>
+                        <Text text="Total Pickups" style="-fx-font-size: 14; -fx-fill: white; -fx-font-weight: bold;"/>
+                        <Text fx:id="totalPickupsLabel" text="0"
+                              style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: white;"/>
+                    </VBox>
+
+                    <!-- Rewards Points Card -->
+                    <VBox alignment="CENTER" spacing="8"
+                          style="-fx-padding: 20; -fx-background-color: linear-gradient(135deg, #FF8C00, #FFA500); -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="180" prefHeight="120"
+                          onMouseClicked="#handleViewRewards">
+                        <Text text="🏆" style="-fx-font-size: 24;"/>
+                        <Text text="Reward Points" style="-fx-font-size: 14; -fx-fill: white; -fx-font-weight: bold;"/>
+                        <Text fx:id="rewardsPointsLabel" text="0"
+                              style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: white;"/>
+                    </VBox>
+
+                    <!-- CO2 Saved Card -->
+                    <VBox alignment="CENTER" spacing="8"
+                          style="-fx-padding: 20; -fx-background-color: linear-gradient(135deg, #28a745, #20c997); -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="180" prefHeight="120"
+                          onMouseClicked="#showEnvironmentalImpact">
+                        <Text text="🌱" style="-fx-font-size: 24;"/>
+                        <Text text="CO2 Saved" style="-fx-font-size: 14; -fx-fill: white; -fx-font-weight: bold;"/>
+                        <Text fx:id="co2SavedLabel" text="0 kg"
+                              style="-fx-font-size: 22; -fx-font-weight: bold; -fx-fill: white;"/>
+                    </VBox>
+
+                    <!-- Upcoming Pickups Card -->
+                    <VBox alignment="CENTER" spacing="8"
+                          style="-fx-padding: 20; -fx-background-color: linear-gradient(135deg, #6f42c1, #8B5FBD); -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="180" prefHeight="120"
+                          onMouseClicked="#handleMyRequests">
+                        <Text text="📅" style="-fx-font-size: 24;"/>
+                        <Text text="Upcoming" style="-fx-font-size: 14; -fx-fill: white; -fx-font-weight: bold;"/>
+                        <Text fx:id="upcomingPickupsLabel" text="0"
+                              style="-fx-font-size: 28; -fx-font-weight: bold; -fx-fill: white;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ===== ACTION BUTTONS ===== -->
+                <VBox spacing="15" alignment="CENTER">
+                    <Text text="Quick Actions" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-fill: #2E8B57;"/>
+
+                    <HBox spacing="15" alignment="CENTER">
+                        <!-- Schedule Pickup Button -->
+                        <Button fx:id="scheduleButton"
+                                text="📅 Schedule Pickup"
+                                onAction="#handleSchedulePickup"
+                                style="-fx-background-color: #2E8B57; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 60; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+
+                        <!-- View History Button -->
+                        <Button fx:id="viewHistoryButton"
+                                text="📊 View History"
+                                onAction="#handleViewHistory"
+                                style="-fx-background-color: #4682B4; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 60; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+
+                        <!-- Rewards Button -->
+                        <Button fx:id="rewardsButton"
+                                text="🏆 My Rewards"
+                                onAction="#handleViewRewards"
+                                style="-fx-background-color: #FF8C00; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 60; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+                    </HBox>
+
+                    <HBox spacing="15" alignment="CENTER">
+                        <!-- My Requests Button -->
+                        <Button fx:id="myRequestsButton"
+                                text="📝 My Requests"
+                                onAction="#handleMyRequests"
+                                style="-fx-background-color: #6f42c1; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 60; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+
+                        <!-- Guidelines Button -->
+                        <Button fx:id="guidelinesButton"
+                                text="ℹ️ Guidelines"
+                                onAction="#handleGuidelines"
+                                style="-fx-background-color: #17a2b8; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold; -fx-pref-width: 180; -fx-pref-height: 60; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);"/>
+                    </HBox>
+                </VBox>
+
+                <!-- ===== RECENT ACTIVITY ===== -->
+                <HBox spacing="20" alignment="TOP_CENTER" prefWidth="800">
+                    <!-- Recent Activity -->
+                    <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="380">
+                        <Text text="📈 Recent Activity" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-fill: #2E8B57;"/>
+                        <ListView fx:id="recentActivityList"
+                                  style="-fx-background-color: transparent; -fx-border-color: #e9ecef; -fx-border-radius: 6;"
+                                  prefHeight="200"/>
+                    </VBox>
+
+                    <!-- Environmental Impact -->
+                    <VBox spacing="10" style="-fx-padding: 20; -fx-background-color: white; -fx-background-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 4);"
+                          prefWidth="380">
+                        <Text text="🌍 Your Impact" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-fill: #2E8B57;"/>
+                        <VBox spacing="8" style="-fx-padding: 10;">
+                            <Text text="✅ 45 kg CO2 prevented" style="-fx-font-size: 14; -fx-fill: #495057;"/>
+                            <Text text="✅ 3 trees saved" style="-fx-font-size: 14; -fx-fill: #495057;"/>
+                            <Text text="✅ 120L water conserved" style="-fx-font-size: 14; -fx-fill: #495057;"/>
+                            <Text text="✅ Landfill reduced" style="-fx-font-size: 14; -fx-fill: #495057;"/>
+                            <Text text=" " style="-fx-font-size: 4;"/>
+                            <Text text="Thank you for helping our planet! 🌱"
+                                  style="-fx-font-size: 12; -fx-font-weight: bold; -fx-fill: #28a745;"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
